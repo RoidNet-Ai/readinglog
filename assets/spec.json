@@ -392,8 +392,8 @@
    "pages": 552,
    "readPages": 410,
    "genre": "fiction",
-   "started": "2026-12-02",
-   "target": "2026-12-24",
+   "started": "@today-17",
+   "target": "@today+5",
    "finished": false,
    "notes": "Slow middle section"
   },
@@ -404,8 +404,8 @@
    "pages": 498,
    "readPages": 498,
    "genre": "nonfiction",
-   "started": "2026-11-04",
-   "target": "2026-12-01",
+   "started": "@today-45",
+   "target": "@today-14",
    "finished": true,
    "notes": ""
   },
@@ -416,8 +416,8 @@
    "pages": 220,
    "readPages": 80,
    "genre": "poetry",
-   "started": "2026-12-10",
-   "target": "2027-01-10",
+   "started": "@today-9",
+   "target": "@today+21",
    "finished": false,
    "notes": ""
   },
@@ -428,8 +428,8 @@
    "pages": 209,
    "readPages": 35,
    "genre": "school",
-   "started": "2026-12-15",
-   "target": "2027-01-05",
+   "started": "@today-4",
+   "target": "@today+17",
    "finished": false,
    "notes": "Set text for term 2"
   }
