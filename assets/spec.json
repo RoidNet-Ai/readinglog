@@ -383,5 +383,55 @@
    "labelAr": "الإعدادات",
    "icon": "settings"
   }
+ ],
+ "examples": [
+  {
+   "id": "1",
+   "title": "The Book Thief",
+   "author": "Markus Zusak",
+   "pages": 552,
+   "readPages": 410,
+   "genre": "fiction",
+   "started": "2026-12-02",
+   "target": "2026-12-24",
+   "finished": false,
+   "notes": "Slow middle section"
+  },
+  {
+   "id": "2",
+   "title": "Sapiens",
+   "author": "Yuval Noah Harari",
+   "pages": 498,
+   "readPages": 498,
+   "genre": "nonfiction",
+   "started": "2026-11-04",
+   "target": "2026-12-01",
+   "finished": true,
+   "notes": ""
+  },
+  {
+   "id": "3",
+   "title": "Selected Poems",
+   "author": "Mahmoud Darwish",
+   "pages": 220,
+   "readPages": 80,
+   "genre": "poetry",
+   "started": "2026-12-10",
+   "target": "2027-01-10",
+   "finished": false,
+   "notes": ""
+  },
+  {
+   "id": "4",
+   "title": "Things Fall Apart",
+   "author": "Chinua Achebe",
+   "pages": 209,
+   "readPages": 35,
+   "genre": "school",
+   "started": "2026-12-15",
+   "target": "2027-01-05",
+   "finished": false,
+   "notes": "Set text for term 2"
+  }
  ]
 }
