@@ -1,0 +1,387 @@
+{
+ "id": "readinglog",
+ "package": "com.roidnet.readinglog",
+ "nameEn": "Reading Log: Books & Pages",
+ "nameAr": "سجل القراءة: كتب وصفحات",
+ "shortNameEn": "Reading Log",
+ "taglineEn": "Every book, the pages read, and the pace to finish it",
+ "taglineAr": "كل كتاب، والصفحات المقروءة، والوتيرة لإتمامه",
+ "descriptionEn": "A reading log for one reader: books, pages read, the pace to finish by a date, and a shelf that shows what is half-read. Offline, no account, Arabic and English.",
+ "readmeEn": "Records each book with its pages and how far you have read, works out the pages a day needed to finish by your date, and keeps a shelf of progress. Built for a reader and a class reading challenge, not a social network: no account, no server, no analytics.",
+ "signature": "shelf",
+ "motif": "shelf",
+ "homeVariant": "hero",
+ "defaultCurrency": "USD",
+ "freeLimit": 20,
+ "private": true,
+ "palette": {
+  "paper": "#FAF7F2",
+  "ink": "#231D18",
+  "primary": "#6B4226",
+  "accent": "#2E7D6B"
+ },
+ "record": {
+  "oneEn": "Book",
+  "oneAr": "كتاب",
+  "manyEn": "Books",
+  "manyAr": "كتب",
+  "titleField": "title",
+  "amountField": "readPages",
+  "dateField": "started",
+  "groupField": "genre",
+  "doneField": "finished"
+ },
+ "fields": [
+  {
+   "id": "title",
+   "type": "text",
+   "labelEn": "Title",
+   "labelAr": "العنوان",
+   "required": true,
+   "hintEn": "As on the cover",
+   "hintAr": "كما على الغلاف"
+  },
+  {
+   "id": "author",
+   "type": "text",
+   "labelEn": "Author",
+   "labelAr": "المؤلف",
+   "required": true
+  },
+  {
+   "id": "pages",
+   "type": "number",
+   "labelEn": "Pages",
+   "labelAr": "الصفحات",
+   "hintEn": "Total pages",
+   "hintAr": "مجموع الصفحات"
+  },
+  {
+   "id": "readPages",
+   "type": "number",
+   "labelEn": "Pages read",
+   "labelAr": "الصفحات المقروءة",
+   "hintEn": "Where you are now",
+   "hintAr": "أين أنت الآن"
+  },
+  {
+   "id": "genre",
+   "type": "choice",
+   "labelEn": "Genre",
+   "labelAr": "النوع",
+   "options": [
+    {
+     "id": "fiction",
+     "en": "Fiction",
+     "ar": "رواية"
+    },
+    {
+     "id": "nonfiction",
+     "en": "Non-fiction",
+     "ar": "غير روائي"
+    },
+    {
+     "id": "poetry",
+     "en": "Poetry",
+     "ar": "شعر"
+    },
+    {
+     "id": "school",
+     "en": "School",
+     "ar": "مدرسي"
+    }
+   ]
+  },
+  {
+   "id": "started",
+   "type": "date",
+   "labelEn": "Started",
+   "labelAr": "بدأت"
+  },
+  {
+   "id": "target",
+   "type": "date",
+   "labelEn": "Finish by",
+   "labelAr": "أنهيه قبل"
+  },
+  {
+   "id": "finished",
+   "type": "bool",
+   "labelEn": "Finished",
+   "labelAr": "أُنهي"
+  },
+  {
+   "id": "notes",
+   "type": "text",
+   "labelEn": "Note",
+   "labelAr": "ملاحظة",
+   "hintEn": "A line you want to keep",
+   "hintAr": "سطر تريد حفظه"
+  }
+ ],
+ "tools": [
+  {
+   "id": "perday",
+   "titleEn": "Pages a day to finish",
+   "titleAr": "صفحات يومياً للإتمام",
+   "bodyEn": "Pages left divided by the days left before your date.",
+   "bodyAr": "الصفحات المتبقية مقسومة على الأيام المتبقية قبل تاريخك.",
+   "inputs": [
+    {
+     "id": "left",
+     "labelEn": "Pages left",
+     "labelAr": "صفحات متبقية",
+     "type": "number"
+    },
+    {
+     "id": "days",
+     "labelEn": "Days left",
+     "labelAr": "أيام متبقية",
+     "type": "number"
+    }
+   ],
+   "formula": "divide",
+   "resultLabelEn": "Pages a day",
+   "resultLabelAr": "صفحات يومياً",
+   "unit": "number",
+   "noteEn": "Round up; a half page is a page.",
+   "noteAr": "قرّب للأعلى؛ نصف صفحة صفحة."
+  },
+  {
+   "id": "progress",
+   "titleEn": "Progress",
+   "titleAr": "التقدم",
+   "bodyEn": "Pages read as a percentage of the book.",
+   "bodyAr": "الصفحات المقروءة كنسبة من الكتاب.",
+   "inputs": [
+    {
+     "id": "read",
+     "labelEn": "Pages read",
+     "labelAr": "صفحات مقروءة",
+     "type": "number"
+    },
+    {
+     "id": "total",
+     "labelEn": "Total pages",
+     "labelAr": "مجموع الصفحات",
+     "type": "number"
+    }
+   ],
+   "formula": "yield",
+   "resultLabelEn": "Percent",
+   "resultLabelAr": "النسبة",
+   "unit": "number",
+   "noteEn": "A book left at 40% for a month is a decision, not a delay.",
+   "noteAr": "كتاب متوقف عند ٤٠٪ لشهر قرار لا تأخير."
+  },
+  {
+   "id": "minutes",
+   "titleEn": "Minutes a day",
+   "titleAr": "دقائق يومياً",
+   "bodyEn": "Pages a day times your minutes per page.",
+   "bodyAr": "الصفحات اليومية مضروبة في دقائق الصفحة عندك.",
+   "inputs": [
+    {
+     "id": "pages",
+     "labelEn": "Pages a day",
+     "labelAr": "صفحات يومياً",
+     "type": "number"
+    },
+    {
+     "id": "minutes",
+     "labelEn": "Minutes per page",
+     "labelAr": "دقائق للصفحة",
+     "type": "number"
+    }
+   ],
+   "formula": "multiply",
+   "resultLabelEn": "Minutes",
+   "resultLabelAr": "دقائق",
+   "unit": "number",
+   "noteEn": "Measure your own minutes per page once; it is usually slower than you think.",
+   "noteAr": "قس دقائق الصفحة عندك مرة؛ غالباً أبطأ مما تظن."
+  },
+  {
+   "id": "left",
+   "titleEn": "Pages left",
+   "titleAr": "صفحات متبقية",
+   "bodyEn": "Total pages minus the pages you have read.",
+   "bodyAr": "مجموع الصفحات ناقص ما قرأته.",
+   "inputs": [
+    {
+     "id": "total",
+     "labelEn": "Total",
+     "labelAr": "المجموع",
+     "type": "number"
+    },
+    {
+     "id": "read",
+     "labelEn": "Read",
+     "labelAr": "المقروء",
+     "type": "number"
+    }
+   ],
+   "formula": "subtract",
+   "resultLabelEn": "Left",
+   "resultLabelAr": "متبقٍ",
+   "unit": "number",
+   "noteEn": "Update it when you close the book, not when you remember.",
+   "noteAr": "حدّثه عند إغلاق الكتاب لا عند التذكر."
+  }
+ ],
+ "content": {
+  "chapters": [
+   {
+    "id": "habit",
+    "titleEn": "A habit that survives a busy week",
+    "titleAr": "عادة تصمد في أسبوع مزدحم",
+    "subtitleEn": "Small, daily, and at the same time",
+    "subtitleAr": "صغيرة ويومية وفي الوقت نفسه",
+    "items": [
+     {
+      "id": "same",
+      "titleEn": "Same time, same chair",
+      "titleAr": "الوقت نفسه والكرسي نفسه",
+      "bodyEn": "A reading habit attaches to a cue that already exists: after the last coffee, on the bus, before the phone comes out. Pick the cue and the pages follow it.",
+      "bodyAr": "ترتبط عادة القراءة بمثير موجود أصلاً: بعد آخر قهوة، في الباص، قبل إخراج الهاتف. اختر المثير وستتبعه الصفحات.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Name the cue for tomorrow",
+        "ar": "حدد المثير للغد"
+       }
+      ]
+     },
+     {
+      "id": "small",
+      "titleEn": "Ten pages beats fifty",
+      "titleAr": "عشر صفحات أفضل من خمسين",
+      "bodyEn": "A target of fifty pages is abandoned on day three; ten pages is done on the worst day. Set the number you can hit on a bad day, and read more when the day is good.",
+      "bodyAr": "هدف الخمسين صفحة يُهجر في اليوم الثالث؛ والعشر صفحات تُنجز في أسوأ يوم. ضع الرقم الذي تستطيعه في اليوم السيئ، واقرأ أكثر إن كان اليوم جيداً.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Set a bad-day minimum",
+        "ar": "ضع حداً أدنى لليوم السيئ"
+       }
+      ]
+     },
+     {
+      "id": "abandon",
+      "titleEn": "Abandoning is allowed",
+      "titleAr": "التخلي مسموح",
+      "bodyEn": "A book you dread is a tax on the habit. Give a book fifty pages; if it has not earned the next fifty, record it as abandoned and start the next one.",
+      "bodyAr": "كتاب تكرهه ضريبة على العادة. أعطِ الكتاب خمسين صفحة؛ فإن لم يستحق الخمسين التالية فسجّله متروكاً وابدأ غيره.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Decide one book to abandon",
+        "ar": "قرّر التخلي عن كتاب واحد"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "school",
+    "titleEn": "Reading for class",
+    "titleAr": "القراءة للمدرسة",
+    "subtitleEn": "When the book is required",
+    "subtitleAr": "حين يكون الكتاب مقرراً",
+    "items": [
+     {
+      "id": "before",
+      "titleEn": "Read before the lesson, not after",
+      "titleAr": "اقرأ قبل الدرس لا بعده",
+      "bodyEn": "Reading before the lesson turns the lesson into a second pass over material you have already met; reading after it turns the lesson into a summary you will forget.",
+      "bodyAr": "القراءة قبل الدرس تجعل الدرس مروراً ثانياً على مادة قابلتها؛ والقراءة بعده تجعل الدرس ملخصاً ستنساه.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Put the pages before the class in the calendar",
+        "ar": "ضع الصفحات قبل الحصة في التقويم"
+       }
+      ]
+     },
+     {
+      "id": "notes",
+      "titleEn": "One line per chapter",
+      "titleAr": "سطر لكل فصل",
+      "bodyEn": "A page of notes per chapter is never read again. One line that says what changed in the chapter is enough to rebuild the argument before an exam.",
+      "bodyAr": "صفحة ملاحظات لكل فصل لا تُقرأ مرة أخرى. سطر واحد يقول ما تغيّر في الفصل يكفي لإعادة بناء الحجة قبل الامتحان.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Write one line per chapter",
+        "ar": "اكتب سطراً لكل فصل"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "records",
+    "titleEn": "The log is yours",
+    "titleAr": "السجل لك",
+    "subtitleEn": "No account, no sharing, no streak to protect",
+    "subtitleAr": "لا حساب ولا مشاركة ولا سلسلة تحميها",
+    "items": [
+     {
+      "id": "local",
+      "titleEn": "On this device, exported when you want",
+      "titleAr": "على هذا الجهاز، وتُصدَّر حين تريد",
+      "bodyEn": "Books and pages stay on this phone. Export a CSV or PDF for a reading challenge or a class record; there is no account and nothing is uploaded.",
+      "bodyAr": "الكتب والصفحات تبقى على هذا الهاتف. صدّر CSV أو PDF لتحدي قراءة أو سجل صف؛ لا حساب ولا رفع.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Export at the end of the month",
+        "ar": "صدّر في نهاية الشهر"
+       }
+      ]
+     },
+     {
+      "id": "streak",
+      "titleEn": "No streak to break",
+      "titleAr": "لا سلسلة تُكسر",
+      "bodyEn": "This app does not punish a missed day. The record is a record: read the pages, log them, and a gap is a gap, not a failure that resets everything.",
+      "bodyAr": "لا يعاقب هذا التطبيق يوماً فائتاً. السجل سجل: اقرأ الصفحات وسجّلها، والفجوة فجوة لا فشل يمحو كل شيء.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Log the day after a gap without guilt",
+        "ar": "سجّل اليوم بعد الفجوة دون شعور بالذنب"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tabs": [
+  {
+   "id": "home",
+   "labelEn": "Shelf",
+   "labelAr": "الرف",
+   "icon": "shelf"
+  },
+  {
+   "id": "records",
+   "labelEn": "Books",
+   "labelAr": "الكتب",
+   "icon": "book"
+  },
+  {
+   "id": "tools",
+   "labelEn": "Tools",
+   "labelAr": "الأدوات",
+   "icon": "tools"
+  },
+  {
+   "id": "settings",
+   "labelEn": "Settings",
+   "labelAr": "الإعدادات",
+   "icon": "settings"
+  }
+ ]
+}
