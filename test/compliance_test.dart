@@ -91,9 +91,7 @@ void main() {
     final showsAds = pubspec.existsSync() &&
         pubspec.readAsStringSync().contains('google_mobile_ads');
 
-    final androidManifest = File('android/app/src/main/AndroidManifest.xml');
-    final gradle = File('android/app/build.gradle.kts');
-    final gradleCode = gradle.existsSync() ? stripComments(gradle.readAsStringSync()) : '';
+    final gradleCode = gradle.existsSync() ? _code(gradle.readAsStringSync()) : '';
     if (showsAds && androidManifest.existsSync()) {
       final m = androidManifest.readAsStringSync();
       if (m.contains('ca-app-pub-3940256099942544')) {
