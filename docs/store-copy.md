@@ -31,7 +31,7 @@ No account, no server, no analytics, and the log exports as CSV or PDF.
 - Totals for pages read and books completed
 - Arabic and English, offline
 
-Free for up to 20 books. One purchase removes the ads and lifts that limit.
+The app holds up to 20 books as it stands. The one-time Pro unlock removes the ads and lifts that limit.
 
 Arabic:
 
@@ -47,7 +47,7 @@ Arabic:
 - مجاميع للصفحات المقروءة والكتب المكتملة
 - العربية والإنجليزية، دون إنترنت
 
-مجاني حتى 20 كتاباً. عملية شراء واحدة تزيل الإعلانات وترفع هذا الحد.
+يحفظ التطبيق ما يصل إلى 20 كتاباً كما هو. وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع هذا الحد.
 
 ## App Store
 
@@ -63,8 +63,8 @@ Arabic:
 
 ### Keywords (limit 100 characters, comma separated, no spaces after commas)
 
-    EN  reading log,book tracker,pages read,reading challenge,reading pace,offline,books
-    AR  سجل القراءة,تتبع الكتب,الصفحات المقروءة,تحدي القراءة,وتيرة القراءة,دون إنترنت,كتب
+    EN  tracker,challenge,progress,shelf,novels,finish,offline,arabic
+    AR  صفحات,قراءة,تتبع,تحدي,تقدم,رف,روايات,إنهاء,دون,إنترنت,عربي
 
 ### Description
 
@@ -76,7 +76,7 @@ two blocks. No separate text is kept, so the two stores cannot drift.
 - Contains ads: yes, a banner. It is non-personalised only, and the app requests
   no tracking permission, so the page states no tracking and no ATT prompt.
 - In-app purchases: one, `pro_lifetime`, a one-time 6.99 USD unlock. It removes
-  the ads and lifts the free limit of 20 books.
+  the ads and lifts the limit of 20 books.
 - No account, no sign-in, no server, no analytics. Works offline.
 
 ## What this copy does not claim
