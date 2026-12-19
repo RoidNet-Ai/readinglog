@@ -1,5 +1,5 @@
 name: readinglog
-description: "A rent ledger for landlords with one to ten units: payments, deposits, repairs and a statement per unit. Offline, no account, Arabic and English."
+description: "A reading log for one reader: books, pages read, the pace to finish by a date, and a shelf that shows what is half-read."
 publish_to: 'none'
 version: 1.0.0+1
 
