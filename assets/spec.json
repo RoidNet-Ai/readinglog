@@ -433,5 +433,15 @@
    "finished": false,
    "notes": "Set text for term 2"
   }
- ]
+ ],
+ "strings": {
+  "en": {
+   "exportTitle": "Export the books",
+   "exportBody": "One file with every book, its dates and the pages you read. CSV opens in a spreadsheet; PDF is the one you print."
+  },
+  "ar": {
+   "exportTitle": "تصدير الكتب",
+   "exportBody": "ملف واحد فيه كل كتاب وتاريخه وصفحاته التي قرأتها. CSV يفتح في جدول، وPDF هو ما تطبعه."
+  }
+ }
 }
