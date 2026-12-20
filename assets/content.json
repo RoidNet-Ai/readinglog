@@ -26,7 +26,7 @@
      "titleEn": "Ten pages beats fifty",
      "titleAr": "عشر صفحات أفضل من خمسين",
      "bodyEn": "A target of fifty pages is abandoned on day three; ten pages is done on the worst day. Set the number you can hit on a bad day, and read more when the day is good.",
-     "bodyAr": "هدف الخمسين صفحة يُهجر في اليوم الثالث؛ والعشر صفحات تُنجز في أسوأ يوم. ضع الرقم الذي تستطيعه في اليوم السيئ، واقرأ أكثر إن كان اليوم جيداً.",
+     "bodyAr": "هدف الخمسين صفحة يُهجر في اليوم الثالث؛ وعشر صفحات تُنجز في أسوأ يوم. ضع الرقم الذي تستطيعه في اليوم السيئ، واقرأ أكثر إن كان اليوم جيداً.",
      "tasks": [
       {
        "id": "t1",
@@ -63,7 +63,7 @@
      "titleEn": "Read before the lesson, not after",
      "titleAr": "اقرأ قبل الدرس لا بعده",
      "bodyEn": "Reading before the lesson turns the lesson into a second pass over material you have already met; reading after it turns the lesson into a summary you will forget.",
-     "bodyAr": "القراءة قبل الدرس تجعل الدرس مروراً ثانياً على مادة قابلتها؛ والقراءة بعده تجعل الدرس ملخصاً ستنساه.",
+     "bodyAr": "القراءة قبل الدرس تجعل الدرس مروراً ثانياً على مادة التقيتها؛ والقراءة بعده تجعل الدرس ملخصاً ستنساه.",
      "tasks": [
       {
        "id": "t1",
