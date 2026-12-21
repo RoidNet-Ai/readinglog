@@ -33,7 +33,7 @@ Future<void> _loadFonts() async {
 /// The home page reads clock.now(): the "this week" counter and the
 /// today/upcoming split move at midnight, so an unpinned golden goes red the
 /// next morning with no code change behind it.
-final DateTime _pin = DateTime(2026, 12, 21, 12);
+final DateTime _pin = DateTime(2026, 12, 20, 12);
 
 String _day(int offset) {
   final d = DateTime(
