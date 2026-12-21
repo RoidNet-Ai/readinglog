@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unused_import
 import 'dart:convert';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -27,7 +28,25 @@ Future<void> _loadFonts() async {
   await icons.load();
 }
 
-const _seed = [
+/// The instant these goldens were drawn at. Every date in the fixture is an
+/// offset from it, so the frame does not depend on the day the suite runs.
+/// The home page reads clock.now(): the "this week" counter and the
+/// today/upcoming split move at midnight, so an unpinned golden goes red the
+/// next morning with no code change behind it.
+final DateTime _pin = DateTime(2026, 12, 20, 12);
+
+String _day(int offset) {
+  final d = DateTime(
+    _pin.year,
+    _pin.month,
+    _pin.day,
+  ).add(Duration(days: offset));
+  final m = d.month.toString().padLeft(2, '0');
+  final day = d.day.toString().padLeft(2, '0');
+  return '${d.year}-$m-$day';
+}
+
+List<Map<String, dynamic>> _seed() => [
   {
     "id": "1",
     "title": "The Book Thief",
@@ -35,8 +54,8 @@ const _seed = [
     "pages": 552,
     "readPages": 410,
     "genre": "fiction",
-    "started": "2026-12-02",
-    "target": "2026-12-24",
+    "started": _day(-18),
+    "target": _day(4),
     "finished": false,
     "notes": "Slow middle section"
   },
@@ -47,8 +66,8 @@ const _seed = [
     "pages": 498,
     "readPages": 498,
     "genre": "nonfiction",
-    "started": "2026-11-04",
-    "target": "2026-12-01",
+    "started": _day(-46),
+    "target": _day(-19),
     "finished": true,
     "notes": ""
   },
@@ -59,8 +78,8 @@ const _seed = [
     "pages": 220,
     "readPages": 80,
     "genre": "poetry",
-    "started": "2026-12-10",
-    "target": "2027-01-10",
+    "started": _day(-10),
+    "target": _day(21),
     "finished": false,
     "notes": ""
   },
@@ -71,8 +90,8 @@ const _seed = [
     "pages": 209,
     "readPages": 35,
     "genre": "school",
-    "started": "2026-12-15",
-    "target": "2027-01-05",
+    "started": _day(-5),
+    "target": _day(16),
     "finished": false,
     "notes": "Set text for term 2"
   }
@@ -80,7 +99,7 @@ const _seed = [
 
 Future<AppController> _boot({bool arabic = false}) async {
   SharedPreferences.setMockInitialValues({
-    'records': jsonEncode(_seed),
+    'records': jsonEncode(_seed()),
     if (arabic) 'language': 'ar',
   });
   return AppController.load();
@@ -136,15 +155,16 @@ void main() {
   });
 
   testWidgets('home screen with the signature surface', (tester) async {
-    debugDisableShadows = false;
-    final controller = await _boot();
-    _size(tester);
-    await _shell(tester, controller);
-    await tester.pump(const Duration(milliseconds: 200));
-    await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile('goldens/signature.png'),
-    );
-    debugDisableShadows = true;
-  });
-}
+    await withClock(Clock.fixed(_pin), () async {
+      debugDisableShadows = false;
+      final controller = await _boot();
+      _size(tester);
+      await _shell(tester, controller);
+      await tester.pump(const Duration(milliseconds: 200));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('goldens/signature.png'),
+      );
+      debugDisableShadows = true;
+    });
+  }
