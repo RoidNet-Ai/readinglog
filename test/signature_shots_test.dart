@@ -167,4 +167,5 @@ void main() {
       );
       debugDisableShadows = true;
     });
-  }
+  });
+}
