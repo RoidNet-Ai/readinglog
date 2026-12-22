@@ -1155,9 +1155,7 @@ class _Shelf extends StatelessWidget {
     return _SignatureCard(
       title: arabic ? 'رفّي' : 'My shelf',
       trailing: Text(
-        arabic
-            ? '${records.length} كتاب'
-            : '${records.length} ${records.length == 1 ? 'book' : 'books'}',
+        countedNoun(arabic, 'booksCount', records.length),
         style: TextStyle(fontWeight: FontWeight.w800, color: p.primary),
       ),
       child: ShaderMask(
